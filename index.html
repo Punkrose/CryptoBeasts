@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoBeasts - Blockchain Monster RPG</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="logo">
+                <span class="pixel-text">CRYPTOBEASTS</span>
+            </div>
+            <div class="player-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">💰</span>
+                    <span id="gold">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">💎</span>
+                    <span id="gems">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <div class="game-content">
+            <!-- Left Panel: Monster Collection -->
+            <aside class="left-panel">
+                <h3 class="panel-title">Your Beasts</h3>
+                <div id="monster-collection" class="monster-grid"></div>
+                <button id="catch-btn" class="action-btn">Catch Beast</button>
+            </aside>
+
+            <!-- Center: Battle/Explore Area -->
+            <main class="center-panel">
+                <div id="game-screen" class="game-screen">
+                    <canvas id="game-canvas" width="600" height="400"></canvas>
+                    <div id="battle-ui" class="battle-ui hidden">
+                        <div class="battle-info">
+                            <div class="beast-info player-beast">
+                                <div class="beast-name" id="player-beast-name">Your Beast</div>
+                                <div class="health-bar">
+                                    <div class="health-fill" id="player-health" style="width: 100%"></div>
+                                </div>
+                                <div class="beast-hp" id="player-hp">100/100</div>
+                            </div>
+                            <div class="beast-info enemy-beast">
+                                <div class="beast-name" id="enemy-beast-name">Wild Beast</div>
+                                <div class="health-bar">
+                                    <div class="health-fill enemy" id="enemy-health" style="width: 100%"></div>
+                                </div>
+                                <div class="beast-hp" id="enemy-hp">100/100</div>
+                            </div>
+                        </div>
+                        <div class="battle-actions">
+                            <button class="battle-btn" data-action="attack">Attack</button>
+                            <button class="battle-btn" data-action="skill">Special Skill</button>
+                            <button class="battle-btn" data-action="catch">Catch</button>
+                            <button class="battle-btn" data-action="run">Run</button>
+                        </div>
+                        <div id="battle-log" class="battle-log"></div>
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <button id="explore-btn" class="action-btn primary">Explore</button>
+                    <button id="farm-btn" class="action-btn">Farm Resources</button>
+                    <button id="marketplace-btn" class="action-btn">Marketplace</button>
+                </div>
+            </main>
+
+            <!-- Right Panel: Beast Details -->
+            <aside class="right-panel">
+                <h3 class="panel-title">Beast Details</h3>
+                <div id="beast-details" class="beast-details">
+                    <div class="no-selection">Select a beast to view details</div>
+                </div>
+                <div class="quick-actions">
+                    <button id="breed-btn" class="action-btn" disabled>Breed</button>
+                    <button id="evolve-btn" class="action-btn" disabled>Evolve</button>
+                    <button id="sell-btn" class="action-btn" disabled>Sell</button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Wallet Input Modal -->
+        <div id="wallet-modal" class="modal">
+            <div class="modal-content">
+                <h2>Enter Your Wallet Address</h2>
+                <p>Your wallet address determines your unique starter beast</p>
+                <input type="text" id="wallet-input" placeholder="0x..." maxlength="42">
+                <div class="demo-wallets">
+                    <p>Try demo wallets:</p>
+                    <button class="demo-btn" data-wallet="0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb">Dragon Master</button>
+                    <button class="demo-btn" data-wallet="0x1234567890abcdef1234567890abcdef12345678">Phoenix Trainer</button>
+                    <button class="demo-btn" data-wallet="0xabcdefabcdefabcdefabcdefabcdefabcdefabcd">Beast Collector</button>
+                </div>
+                <button id="start-game-btn" class="action-btn primary">Start Game</button>
+            </div>
+        </div>
+
+        <!-- Marketplace Modal -->
+        <div id="marketplace-modal" class="modal hidden">
+            <div class="modal-content">
+                <button class="close-btn">&times;</button>
+                <h2>Beast Marketplace</h2>
+                <div id="marketplace-grid" class="marketplace-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

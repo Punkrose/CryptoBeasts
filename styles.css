@@ -1,0 +1,581 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #1a1a2e;
+    color: #eee;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    position: relative;
+}
+
+/* Header */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(0, 0, 0, 0.5);
+    border-bottom: 3px solid #00ff88;
+    box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+}
+
+.logo .pixel-text {
+    font-size: 28px;
+    font-weight: bold;
+    color: #00ff88;
+    text-shadow: 
+        2px 2px 0 #ff00ff,
+        4px 4px 0 rgba(0, 0, 0, 0.5);
+    letter-spacing: 3px;
+}
+
+.player-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 2px solid #00ff88;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.stat-icon {
+    font-size: 20px;
+}
+
+/* Main Content */
+.game-content {
+    display: flex;
+    flex: 1;
+    gap: 15px;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.left-panel, .right-panel {
+    width: 280px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 3px solid #00ff88;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+}
+
+.center-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.panel-title {
+    font-size: 18px;
+    color: #00ff88;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+}
+
+/* Monster Collection */
+.monster-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.monster-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid #00ff88;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.monster-card:hover {
+    background: rgba(0, 255, 136, 0.2);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+}
+
+.monster-card.selected {
+    border-color: #ff00ff;
+    background: rgba(255, 0, 255, 0.2);
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+}
+
+.monster-sprite {
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+.monster-name {
+    font-size: 12px;
+    text-align: center;
+    color: #00ff88;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.monster-level {
+    font-size: 10px;
+    text-align: center;
+    color: #aaa;
+}
+
+.monster-type {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #00ff88;
+}
+
+/* Game Screen */
+.game-screen {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.6);
+    border: 3px solid #00ff88;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+}
+
+#game-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Battle UI */
+.battle-ui {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 20px;
+    border-top: 3px solid #00ff88;
+}
+
+.battle-ui.hidden {
+    display: none;
+}
+
+.battle-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.beast-info {
+    flex: 1;
+}
+
+.beast-name {
+    font-size: 14px;
+    color: #00ff88;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.health-bar {
+    width: 100%;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #00ff88;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff88, #00cc66);
+    transition: width 0.5s;
+}
+
+.health-fill.enemy {
+    background: linear-gradient(90deg, #ff0066, #cc0044);
+}
+
+.beast-hp {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.battle-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.battle-btn {
+    padding: 12px;
+    background: rgba(0, 255, 136, 0.2);
+    border: 2px solid #00ff88;
+    border-radius: 8px;
+    color: #00ff88;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+
+.battle-btn:hover:not(:disabled) {
+    background: rgba(0, 255, 136, 0.4);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+    transform: translateY(-2px);
+}
+
+.battle-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.battle-log {
+    max-height: 80px;
+    overflow-y: auto;
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.battle-log p {
+    margin-bottom: 4px;
+}
+
+/* Action Bar */
+.action-bar {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 15px;
+    background: rgba(0, 255, 136, 0.2);
+    border: 2px solid #00ff88;
+    border-radius: 8px;
+    color: #00ff88;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+
+.action-btn:hover:not(:disabled) {
+    background: rgba(0, 255, 136, 0.4);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+    transform: translateY(-2px);
+}
+
+.action-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.action-btn.primary {
+    background: rgba(255, 0, 255, 0.3);
+    border-color: #ff00ff;
+    color: #ff00ff;
+}
+
+.action-btn.primary:hover:not(:disabled) {
+    background: rgba(255, 0, 255, 0.5);
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
+}
+
+/* Beast Details */
+.beast-details {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.no-selection {
+    text-align: center;
+    color: #666;
+    padding: 40px 20px;
+    font-size: 14px;
+}
+
+.detail-section {
+    margin-bottom: 15px;
+}
+
+.detail-label {
+    font-size: 11px;
+    color: #00ff88;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    font-size: 14px;
+    color: #eee;
+    margin-bottom: 10px;
+}
+
+.detail-sprite {
+    text-align: center;
+    font-size: 80px;
+    margin: 20px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.stat-box {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #00ff88;
+}
+
+.stat-label {
+    font-size: 10px;
+    color: #00ff88;
+    margin-bottom: 3px;
+}
+
+.stat-value {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 3px solid #00ff88;
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 0 40px rgba(0, 255, 136, 0.6);
+    position: relative;
+}
+
+.modal-content h2 {
+    color: #00ff88;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 24px;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+}
+
+.modal-content p {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+#wallet-input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #00ff88;
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#wallet-input:focus {
+    outline: none;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+}
+
+.demo-wallets {
+    margin-bottom: 20px;
+}
+
+.demo-wallets p {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.demo-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: rgba(255, 0, 255, 0.2);
+    border: 2px solid #ff00ff;
+    border-radius: 8px;
+    color: #ff00ff;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.demo-btn:hover {
+    background: rgba(255, 0, 255, 0.4);
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #ff00ff;
+    font-size: 30px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+}
+
+.close-btn:hover {
+    color: #00ff88;
+}
+
+/* Marketplace */
+.marketplace-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.marketplace-item {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #00ff88;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.marketplace-item:hover {
+    background: rgba(0, 255, 136, 0.2);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+    transform: scale(1.05);
+}
+
+.marketplace-sprite {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.marketplace-name {
+    font-size: 14px;
+    color: #00ff88;
+    margin-bottom: 5px;
+}
+
+.marketplace-price {
+    font-size: 12px;
+    color: #ff00ff;
+    font-weight: bold;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00ff88;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00cc66;
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.pulse {
+    animation: pulse 1s infinite;
+}
